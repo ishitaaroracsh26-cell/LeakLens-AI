@@ -24,6 +24,7 @@ const NAV_ITEMS = [
 
 export function Sidebar({ activePage, onNavigate, healthStatus }) {
   const isHealthy = healthStatus?.status === 'healthy';
+  const isBrowserMode = healthStatus?.status === 'browser-mode';
 
   return (
     <aside className="w-64 shrink-0 border-r border-slate-800/80 bg-[#0D1326]/95 flex flex-col justify-between min-h-screen sticky top-0">
@@ -74,11 +75,23 @@ export function Sidebar({ activePage, onNavigate, healthStatus }) {
             <span className="flex items-center gap-1.5 font-semibold">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isHealthy ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                  isHealthy
+                    ? 'bg-emerald-400 animate-pulse'
+                    : isBrowserMode
+                      ? 'bg-cyan-400 animate-pulse'
+                      : 'bg-amber-400'
                 }`}
               />
-              <span className={isHealthy ? 'text-emerald-400' : 'text-amber-400'}>
-                {isHealthy ? 'ONLINE' : 'CHECKING'}
+              <span
+                className={
+                  isHealthy
+                    ? 'text-emerald-400'
+                    : isBrowserMode
+                      ? 'text-cyan-400'
+                      : 'text-amber-400'
+                }
+              >
+                {isHealthy ? 'ONLINE' : isBrowserMode ? 'BROWSER MODE' : 'CHECKING'}
               </span>
             </span>
           </div>
